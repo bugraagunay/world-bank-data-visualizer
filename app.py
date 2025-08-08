@@ -97,9 +97,12 @@ if selected_countries and selected_dataset and selected_years:
             y='Value',
             color='Country',
             markers=True,
-            title=f"{selected_dataset} over Time"
+            title=f"{selected_dataset} over Time",
+            hover_name='Country'
         )
-        fig.update_traces(hovertemplate='<b>%{customdata[0]}</b><br>Year: %{x}<br>Value: %{y}<extra></extra>', customdata=filtered_df[['Country']])
+        fig.update_traces(
+            hovertemplate='<b>%{hovertext}</b><br>Year: %{x}<br>Value: %{y}<extra></extra>'
+        )
         st.plotly_chart(fig, use_container_width=True)
 
         csv = filtered_df.to_csv(index=False).encode('utf-8')
